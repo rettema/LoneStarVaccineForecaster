@@ -9,10 +9,10 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.immregistries.lonestar.core.DateTime;
 import org.immregistries.lonestar.core.DecisionProcessFormat;
 import org.immregistries.lonestar.core.ImmunizationForecastDataBean;
@@ -45,7 +45,7 @@ import org.immregistries.lonestar.core.model.Assumption;
 
 public class StepServlet extends ForecastServlet {
   /**
-   * 
+   *
    */
   private static final long serialVersionUID = 1L;
 

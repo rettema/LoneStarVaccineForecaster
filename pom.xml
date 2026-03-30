@@ -8,9 +8,9 @@
 	<packaging>war</packaging>
 	<name>Lone Star Vaccine Forecaster</name>
 	<properties>
-		<hapi.version>5.0.0</hapi.version>
-		<maven.compiler.target>1.8</maven.compiler.target>
-    	<maven.compiler.source>1.8</maven.compiler.source>
+		<hapi.version>8.8.1</hapi.version>
+		<maven.compiler.target>17</maven.compiler.target>
+    	<maven.compiler.source>17</maven.compiler.source>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -22,6 +22,12 @@
 			<groupId>log4j</groupId>
 			<artifactId>log4j</artifactId>
 			<version>1.2.17</version>
+		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
+		<dependency>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>6.1.0</version>
 		</dependency>
 		<dependency>
 			<groupId>javax.servlet</groupId>
@@ -137,36 +143,6 @@
 								<move file="${project.build.directory}/${project.build.finalName}.war"
 									  tofile="${project.build.directory}/lonestar.war" />
 							</target>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-
-			<!-- Copy the renamed WAR file to the webapps folder -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-resources-plugin</artifactId>
-				<version>3.2.0</version>
-				<executions>
-					<execution>
-						<id>copy-war-to-webapps</id>
-						<phase>pre-integration-test</phase>
-						<goals>
-							<goal>copy-resources</goal>
-						</goals>
-						<configuration>
-							<outputDirectory>${env.CATALINA_BASE}/webapps</outputDirectory>
-							<overwrite>true</overwrite>
-							<resources>
-								<resource>
-									<directory>${project.build.directory}</directory>
-									<includes>
-										<include>lonestar.war</include>
-									</includes>
-								</resource>
-							</resources>
-							<!-- Add verbose for debugging -->
-							<verbose>true</verbose>
 						</configuration>
 					</execution>
 				</executions>
